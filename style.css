@@ -1,8 +1,9 @@
 
-/* UFC Career Companion
-   Version 1.0
-   Mobile-first iPhone design
-*/
+/* =================================
+   UFC CAREER COMPANION
+   Version 0.2 Alpha
+   iPhone / Xbox Edition
+================================= */
 
 :root {
     --background: #101012;
@@ -11,6 +12,9 @@
     --accent: #dc2626;
     --text: #ffffff;
     --muted: #a1a1aa;
+    --border: #303036;
+    --success: #22c55e;
+    --warning: #fbbf24;
 }
 
 * {
@@ -26,7 +30,7 @@ body {
     min-height: 100dvh;
 }
 
-/* App layout */
+/* APP LAYOUT */
 
 header, main, footer {
     max-width: 500px;
@@ -66,13 +70,13 @@ main {
     padding: 0 16px;
 }
 
-/* Fight Assistant */
+/* FIGHT ASSISTANT */
 
 .assistant {
     background: var(--card);
     padding: 18px;
     border-radius: 18px;
-    border: 1px solid #303036;
+    border: 1px solid var(--border);
 }
 
 label {
@@ -92,6 +96,12 @@ input, textarea {
     font-size: 16px;
 }
 
+input::placeholder,
+textarea::placeholder {
+    color: #a1a1aa;
+    opacity: 1;
+}
+
 input:focus,
 textarea:focus {
     outline: 2px solid var(--accent);
@@ -103,12 +113,13 @@ textarea {
     resize: vertical;
 }
 
-/* Buttons */
+/* BUTTONS */
 
 .primary {
     width: 100%;
     margin-top: 15px;
     padding: 14px;
+    min-height: 48px;
     background: var(--accent);
     color: white;
     border: none;
@@ -116,6 +127,7 @@ textarea {
     font-size: 15px;
     font-weight: 700;
     cursor: pointer;
+    transition: transform 0.15s;
 }
 
 .primary:disabled {
@@ -132,9 +144,121 @@ small {
     text-align: center;
     color: var(--muted);
     margin-top: 8px;
+    font-size: 11px;
+    line-height: 1.5;
 }
 
-/* Feature menu */
+/* FIGHT ANALYSIS RESULTS */
+
+.analysis-result {
+    margin-top: 24px;
+    padding: 16px;
+    background: #141417;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 14px;
+    scroll-margin-top: 20px;
+    overflow-wrap: anywhere;
+    animation: fadeIn 0.3s ease;
+}
+
+.analysis-result[hidden] {
+    display: none;
+}
+
+.analysis-result h2 {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.analysis-result h2 + p {
+    color: #f87171;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.analysis-result h3 {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.analysis-result ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.analysis-result li {
+    position: relative;
+    background: #202024;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 8px;
+    padding: 12px 12px 12px 25px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #e4e4e7;
+}
+
+.analysis-result li::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 19px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ef4444;
+}
+
+.analysis-result p {
+    color: #d4d4d8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.analysis-result small {
+    margin-top: 20px;
+    padding: 12px;
+    background: #202024;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .analysis-result {
+        animation: none;
+    }
+
+    .primary {
+        transition: none;
+    }
+}
+
+/* FEATURE MENU */
 
 .features {
     display: grid;
@@ -145,7 +269,7 @@ small {
 
 article {
     background: var(--card);
-    border: 1px solid #303036;
+    border: 1px solid var(--border);
     border-radius: 15px;
     padding: 16px;
 }
@@ -164,11 +288,14 @@ article p {
     font-size: 12px;
 }
 
-/* Footer */
+/* FOOTER */
 
 footer {
     padding: 25px 16px;
-    padding-bottom: max(25px, env(safe-area-inset-bottom));
+    padding-bottom: max(
+        25px,
+        env(safe-area-inset-bottom)
+    );
     text-align: center;
     color: var(--muted);
     font-size: 11px;
