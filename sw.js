@@ -1,4 +1,4 @@
-const CACHE = 'ufc-career-v04-1';
+const CACHE = 'ufc-career-v041-1';
 const FILES = ['./index.html','./style.css','./app.js','./fighters.js','./fighters.json','./manifest.json','./pwa.js','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url => new Request(url, {cache:'reload'})))).then(() => self.skipWaiting()));
