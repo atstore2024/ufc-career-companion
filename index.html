@@ -1,197 +1,108 @@
-
-
 <!DOCTYPE html>
-
 <html lang="da">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#101012">
-
-    <meta name="description"
-
-          content="Din personlige UFC 5 Career Mode-assistent til Xbox.">
+    <meta name="description" content="Uofficiel UFC 5 Career Mode companion til Xbox.">
 
     <title>UFC Career Companion</title>
 
     <link rel="stylesheet" href="style.css">
 
     <script src="app.js" defer></script>
-
+    <script src="fighters.js" defer></script>
 </head>
 
 <body>
 
-    <!-- App Header -->
-
     <header>
-
-        <span class="eyebrow">
-
-            UFC 5 • XBOX • CAREER MODE
-
-        </span>
+        <p class="eyebrow">UFC 5 · XBOX · CAREER MODE</p>
 
         <h1>CAREER<br>COMPANION</h1>
 
-        <p>Din personlige fight assistant</p>
-
+        <p>Din personlige guide til Career Mode.</p>
     </header>
 
     <main>
 
-        <!-- Fight Assistant -->
-
         <section class="assistant">
 
-            <h2>🥊 Fight Assistant</h2>
+            <h2>Fight Assistant</h2>
 
-            <p>Analysér din næste modstander</p>
+            <p>Indtast din modstander og oplysninger fra spillets Game Plan.</p>
 
             <label for="opponent">
-
                 Modstanderens navn
-
             </label>
 
             <input
-
                 id="opponent"
-
                 type="text"
-
-                placeholder="F.eks. Alex Pereira"
-
+                placeholder="Alex Pereira"
                 autocomplete="off"
-
             >
 
             <label for="tendencies">
-
                 Game Plan / Tendencies
-
             </label>
 
             <textarea
-
                 id="tendencies"
-
-                placeholder="Indtast modstanderens Game Plans..."
-
+                placeholder="Indtast modstanderens Game Plan..."
             ></textarea>
 
             <button
-
                 class="primary"
-
                 type="button"
-
                 disabled
-
             >
-
                 Analysér modstander
-
             </button>
 
-            <small>
-
-                Indlæser Fight Assistant...
-
-            </small>
+            <small>Indlæser Fight Assistant...</small>
 
         </section>
 
-        <!-- Feature Menu -->
-
-        <section class="features">
+        <section class="features" aria-label="Funktioner">
 
             <article>
-
-                <span>📸</span>
-
                 <h3>Game Plans</h3>
-
-                <p>Analysér screenshots</p>
-
+                <p>Kampstrategier</p>
             </article>
 
             <article>
-
-                <span>👥</span>
-
                 <h3>Fighters</h3>
-
-                <p>Fighter-database</p>
-
+                <p>Fighter-profiler</p>
             </article>
 
             <article>
-
-                <span>🥊</span>
-
                 <h3>Move Library</h3>
-
-                <p>Moves og beskrivelser</p>
-
+                <p>Moves og teknikker</p>
             </article>
 
             <article>
-
-                <span>🎮</span>
-
                 <h3>Xbox Controls</h3>
-
-                <p>Knapkombinationer</p>
-
+                <p>Knapper og kombinationer</p>
             </article>
 
             <article>
-
-                <span>💪</span>
-
                 <h3>Training</h3>
-
-                <p>Evolution Points</p>
-
+                <p>Træning og Invite a Fighter</p>
             </article>
 
             <article>
-
-                <span>🏆</span>
-
                 <h3>My Career</h3>
-
                 <p>Din karriere</p>
-
             </article>
 
         </section>
 
     </main>
 
-    <!-- App Footer -->
-
     <footer>
-
-        UFC Career Companion • V0.2 Alpha
-
-        <br>
-
-        Uofficiel fan-app
-
-        <br>
-
-        EA Sports UFC 5 • Xbox
-
+        V0.3 Alpha · Uofficiel UFC 5 companion
     </footer>
 
 </body>
-
 </html>
